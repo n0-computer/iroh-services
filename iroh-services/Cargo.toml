@@ -13,9 +13,8 @@ rust-version = "1.91"
 [dependencies]
 data-encoding = "2.9.0"
 ed25519-dalek = { version = ">=3.0.0-rc.0,<4.0.0", features = ["serde", "rand_core", "zeroize", "pkcs8", "pem"] }
-irpc = { version = "0.17", default-features = false, features = ["derive", "stream", "spans"] }
-irpc-iroh = "0.17"
-iroh = { version = "1.7", default-features = false, features = ["unstable-net-report"] }
+irpc = { version = "1.0", default-features = false, features = ["derive", "stream", "iroh"] }
+iroh = { version = "1.7", default-features = false, features = ["metrics", "tls-ring-ml-kem", "unstable-net-report"] }
 iroh-metrics = { version = "1.0.0", default-features = false }
 iroh-services-proto = { version = "0.1.0", path = "../iroh-services-proto" }
 iroh-tickets = "1.0.0"
@@ -39,14 +38,14 @@ futures-buffered = "0.2.12"
 rand = "0.10.1"
 
 [target.'cfg(not(all(target_family = "wasm", target_os = "unknown")))'.dependencies]
-base64 = "0.22"
-portmapper = "0.19"
+base64 = "0.23"
+portmapper = "0.20"
 
 [target.'cfg(all(target_family = "wasm", target_os = "unknown"))'.dependencies]
 getrandom = { version = "0.4", features = ["wasm_js"] }
 
 [build-dependencies]
-built = { version = "0.8", features = ["cargo-lock"] }
+built = { version = "0.9", features = ["cargo-lock"] }
 cfg_aliases = "0.2.1"
 
 [dev-dependencies]
