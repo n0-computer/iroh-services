@@ -1,6 +1,6 @@
 [package]
 name = "iroh-services"
-version = "2.0.0"
+version = "2.1.0"
 edition = "2024"
 readme = "../README.md"
 description = "p2p quic connections dialed by public key"
@@ -16,7 +16,7 @@ ed25519-dalek = { version = ">=3.0.0-rc.0,<4.0.0", features = ["serde", "rand_co
 irpc = { version = "1.0", default-features = false, features = ["derive", "stream", "iroh"] }
 iroh = { version = "1.7", default-features = false, features = ["metrics", "tls-ring-ml-kem", "unstable-net-report"] }
 iroh-metrics = { version = "1.0.0", default-features = false }
-iroh-services-proto = { version = "0.1.0", path = "../iroh-services-proto" }
+iroh-services-proto = { version = "0.2.0", path = "../iroh-services-proto" }
 iroh-tickets = "1.0.0"
 n0-error = "1.0.0"
 n0-future = "0.3"
