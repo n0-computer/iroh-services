@@ -17,7 +17,6 @@ use iroh_services_proto::{
     caps::Caps as ProtoCaps,
 };
 use irpc::{Channels, RpcMessage, WithChannels, channel::none::NoReceiver};
-use irpc_iroh::IrohRemoteConnection;
 use n0_error::{AnyError, e, stack_error};
 use n0_future::{
     task::{self, AbortOnDropHandle},
@@ -765,7 +764,10 @@ fn is_connection_lost(err: &irpc::Error) -> bool {
     !matches!(
         err,
         irpc::Error::Send {
-            source: irpc::channel::SendError::MaxMessageSizeExceeded { .. },
+            source: irpc::channel::SendError::Rpc {
+                source: irpc::rpc::RpcSendError::MaxSizeExceeded { .. },
+                ..
+            },
             ..
         }
     )
@@ -795,7 +797,7 @@ impl RpcClient {
             .connect(remote, ALPN)
             .await
             .inspect_err(|err| debug!("connect failed: {err:?}"))?;
-        let irpc = IrohServicesClient::boxed(IrohRemoteConnection::new(connection.clone()));
+        let irpc = IrohServicesClient::boxed(connection.clone());
         irpc.rpc(Auth { caps })
             .await
             .inspect_err(|err| debug!("authorization failed: {err:?}"))
@@ -1143,8 +1145,7 @@ mod tests {
         encoding::{Decoder, Encoder},
     };
     use iroh_services_proto::{IrohServicesProtocol, Pong, ServicesMessage};
-    use irpc::WithChannels;
-    use irpc_iroh::read_request;
+    use irpc::{WithChannels, rpc::read_request};
     use n0_error::{AnyError, bail_any};
     use n0_future::{
         task,
@@ -1478,7 +1479,10 @@ mod tests {
         };
 
         assert!(!is_connection_lost(&send_error(
-            irpc::channel::SendError::MaxMessageSizeExceeded {
+            irpc::channel::SendError::Rpc {
+                source: irpc::rpc::RpcSendError::MaxSizeExceeded {
+                    meta: Default::default(),
+                },
                 meta: Default::default(),
             }
         )));

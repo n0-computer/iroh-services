@@ -7,8 +7,7 @@ use iroh_services_proto::{
     ClientHostProtocol, NetDiagnosticsMessage, RemoteError,
     caps::{Caps, NetDiagnosticsCap},
 };
-use irpc::WithChannels;
-use irpc_iroh::read_request;
+use irpc::{WithChannels, rpc::read_request};
 use n0_error::{AnyError, bail_any, ensure, stack_error};
 use rcan::{Capability, CapabilityOrigin, Rcan};
 use tracing::{debug, warn};
@@ -131,7 +130,7 @@ fn verify_rcan(
     Ok(())
 }
 
-async fn send_missing_caps<T>(
+async fn send_missing_caps<T: 'static>(
     tx: irpc::channel::oneshot::Sender<Result<T, RemoteError>>,
     missing_caps: Caps,
 ) -> Result<(), irpc::channel::SendError> {
@@ -144,7 +143,7 @@ async fn send_missing_caps<T>(
 mod tests {
     use iroh::{address_lookup::MemoryLookup, endpoint::presets, protocol::Router};
     use iroh_services_proto::{Auth, ClientHostClient, IrohServicesClient, RunNetworkDiagnostics};
-    use irpc_iroh::IrohLazyRemoteConnection;
+    use irpc::iroh::IrohLazyRemoteConnection;
     use n0_future::time::Duration;
 
     use super::*;

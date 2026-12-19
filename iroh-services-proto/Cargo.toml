@@ -10,7 +10,7 @@ rust-version = "1.91"
 
 [dependencies]
 derive_more = { version = "2.0.1", features = ["display", "from"] }
-irpc = { version = "0.17", default-features = false, features = ["derive", "rpc", "stream", "spans"] }
+irpc = { version = "1.0", default-features = false, features = ["derive", "rpc", "stream"] }
 iroh = { version = "1.7", default-features = false, features = ["unstable-net-report"] }
 iroh-metrics = { version = "1.0.0", default-features = false }
 n0-error = "1.0.0"
